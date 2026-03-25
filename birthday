@@ -1,0 +1,108 @@
+Public Class LoginForm
+
+    Private Sub btnLogin_Click(sender As Object, e As EventArgs) Handles btnLogin.Click
+        If txtPassword.Text = "1234" Then
+            Dim f As New FireworkForm
+            f.Show()
+            Me.Hide()
+        Else
+            MessageBox.Show("Wrong Password!")
+        End If
+    End Sub
+
+End Class
+Public Class FireworkForm
+
+    Dim rand As New Random()
+
+    Private Sub FireworkForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Timer1.Interval = 100
+        Timer1.Start()
+        btnNext.Visible = False
+    End Sub
+
+    Private Sub Timer1_Tick(sender As Object, e As EventArgs) Handles Timer1.Tick
+        Dim g As Graphics = Me.CreateGraphics()
+
+        Dim x As Integer = rand.Next(Me.Width)
+        Dim y As Integer = rand.Next(Me.Height)
+
+        Dim color As Color = Color.FromArgb(rand.Next(256), rand.Next(256), rand.Next(256))
+        Dim brush As New SolidBrush(color)
+
+        g.FillEllipse(brush, x, y, 10, 10)
+
+        Static count As Integer = 0
+        count += 1
+
+        If count > 50 Then
+            Timer1.Stop()
+            lblWish.Text = "🎉 HAPPY BIRTHDAY 🎉"
+            lblWish.ForeColor = Color.White
+            lblWish.AutoSize = True
+            lblWish.Left = (Me.Width - lblWish.Width) \ 2
+            lblWish.Top = Me.Height \ 2
+
+            btnNext.Visible = True
+        End If
+    End Sub
+
+    Private Sub btnNext_Click(sender As Object, e As EventArgs) Handles btnNext.Click
+        Dim f As New EnvelopeForm
+        f.Show()
+        Me.Hide()
+    End Sub
+
+End Class
+Public Class EnvelopeForm
+
+    Private Sub btnEnv1_Click(sender As Object, e As EventArgs) Handles btnEnv1.Click
+        ShowLetter("You are amazing! 💖")
+    End Sub
+
+    Private Sub btnEnv2_Click(sender As Object, e As EventArgs) Handles btnEnv2.Click
+        ShowLetter("Wishing you joy and happiness! 💕")
+    End Sub
+
+    Private Sub btnEnv3_Click(sender As Object, e As EventArgs) Handles btnEnv3.Click
+        ShowLetter("You make life beautiful! 💗")
+    End Sub
+
+    Private Sub btnEnv4_Click(sender As Object, e As EventArgs) Handles btnEnv4.Click
+        ShowLetter("Happy Birthday once again! 💓")
+    End Sub
+
+    Private Sub ShowLetter(message As String)
+        Dim f As New LetterForm(message)
+        f.ShowDialog()
+    End Sub
+
+End Class
+Public Class LetterForm
+
+    Dim msg As String
+    Dim rand As New Random()
+
+    Public Sub New(text As String)
+        InitializeComponent()
+        msg = text
+    End Sub
+
+    Private Sub LetterForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.BackColor = Color.Pink
+        lblMessage.Text = msg
+        Timer1.Interval = 200
+        Timer1.Start()
+    End Sub
+
+    Private Sub Timer1_Tick(sender As Object, e As EventArgs) Handles Timer1.Tick
+        Dim g As Graphics = Me.CreateGraphics()
+
+        Dim x As Integer = rand.Next(Me.Width)
+        Dim y As Integer = rand.Next(Me.Height)
+
+        Dim brush As New SolidBrush(Color.Red)
+        g.DrawString("❤", New Font("Arial", 14), brush, x, y)
+    End Sub
+
+End Class
